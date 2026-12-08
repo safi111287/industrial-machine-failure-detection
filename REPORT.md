@@ -69,7 +69,21 @@ The MLP will use Art's shared fixed split rather than create independent partiti
 The final architecture, preprocessing implementation, seed, optimizer settings, training configuration and actual validation results will be added after the shared split is available and the MLP has been implemented and evaluated. No MLP performance results are claimed at this stage.
 
 ## Baseline and final results
-[Art: insert the shared validation comparison with spread, the selected model's one held-out test result, and two findings from the error analysis.]
+The four models were compared on the same 2,000 validation observations, including 45 failures. The metrics below treat machine failure (1) as the positive class and are averaged across seeds 42, 43, and 44.
+
+| Model | Mean failure F1 | Mean precision | Mean recall |
+|---|---:|---:|---:|
+| Majority baseline | 0.0000 | 0.0000 | 0.0000 |
+| Logistic Regression | 0.3774 | 0.3279 | 0.4444 |
+| Random Forest | 0.6231 | 0.5547 | 0.7111 |
+| PyTorch MLP | 0.5181 | 0.4936 | 0.5556 |
+
+The Random Forest had the highest mean validation F1. Only the selected seed-42 model, registered as `v0001`, was evaluated on the held-out test set using its validation-selected threshold of 0.30. It achieved **0.6429 F1**, **0.6000 precision**, and **0.6923 recall**. It detected 27 of 39 failures, missed 12, and raised 18 false alarms. Precision and recall met their targets. F1 fell short of the 0.70 target.
+
+### Error analysis
+
+1. All ten highest-ranked errors were false negatives. Their failure scores ranged from 0.000 to 0.108, well below the 0.30 threshold. These rows account for 10 of the 12 missed failures.
+2. Nine of the ten reviewed errors involved at least 200 minutes of tool wear, and nine involved Type L products. This describes the reviewed errors. Comparing recall across groups would require using the full test set.
 
 ## Deployment
 [Safaa and Rafael: list the shipped version, start instructions, public URL or fallback, and actual app checks.]
