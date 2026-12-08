@@ -52,7 +52,7 @@ The dataset is expected to be imbalanced, with failures less frequent than norma
 Although no missing values were observed, the synthetic data may not capture real sensor noise, equipment differences, maintenance history or changes in operating conditions. The dataset also does not by itself establish a future failure prediction horizon. These limitations restrict conclusions about prospective failure forecasting and generalization to actual industrial equipment.
 
 ## Approach and why
-[Art and Kawsarul: explain the fixed split, exclusions, baseline, model comparison and PyTorch approach. Art: add the confirmed fixed split, baseline and shared comparison protocol.]
+The AI4I dataset was split in UDI order into 6,000 training rows, 2,000 validation rows, and 2,000 test rows. The partitions are disjoint and contain 255, 45, and 39 failures, respectively. The majority baseline always predicts no failure. Logistic Regression provides a linear reference, while Random Forest captures nonlinear relationships and interactions. All four models, including the PyTorch MLP, use the same partitions. Model selection uses mean failure-class F1 across three validation seeds, with precision and recall reported alongside it. Only the selected model is evaluated on the test set.
 
 ### Feature selection and leakage prevention
 
