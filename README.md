@@ -9,3 +9,7 @@ AIGC 5005 group project using the AI4I 2020 dataset to detect machine failures.
 3. Enter the five machine measurements.
 4. Click Predict.
 5. Review the returned failure score and recommendation.
+
+## Notes
+
+The example records were selected directly from the verified AI4I 2020 dataset and are intended for application validation during demonstrations.
