@@ -13,3 +13,6 @@ AIGC 5005 group project using the AI4I 2020 dataset to detect machine failures.
 ## Notes
 
 The example records were selected directly from the verified AI4I 2020 dataset and are intended for application validation during demonstrations.
+## Testing
+
+The project includes automated tests covering data loading, feature exclusions, input validation, temperature checks, and tool wear validation.
