@@ -76,7 +76,7 @@ The supplied `industrial/split.py` and `configs/base.yaml` define contiguous row
 | Validation | 2,000 | 1,955 | 45 | 2.25% |
 | Test | 2,000 | 1,961 | 39 | 1.95% |
 
-Both classes occur in every partition. The changing failure prevalence and potential dependence between adjacent observations should be considered in evaluation. These are snapshot checks, not confirmation that Art's final shared split has been approved.
+Both classes occur in every partition. The changing failure prevalence and potential dependence between adjacent observations should be considered in evaluation. These counts were reproduced with `python verify_split.py` and correspond to the fixed split used in `reports/final.json`. No UDI appears in more than one partition.
 
 ## Bias and privacy
 
@@ -90,7 +90,7 @@ The simulator's assumptions, product-type imbalance, rare failure class and limi
 dc6630cd9b1f0f853922fad78a1b6436570d3f1ec863f1dd5c4340ac56bc8a8e
 ```
 
-**Training-row SHA-256 (computed from the supplied repository snapshot, not a completed model-training run):**
+**Training-partition SHA-256 (recomputed from the verified CSV and fixed split):**
 
 ```text
 4f69d1325e4ca1272776cdfe519574985db07e2a741bcafb9126efb5c99940d7
@@ -109,7 +109,7 @@ serialized = train.to_csv(index=False, lineterminator="\n").encode("utf-8")
 print(hashlib.sha256(serialized).hexdigest())
 ```
 
-Confirm the fingerprint with Art after the shared split is finalized and record the actual training-run fingerprint here if it differs. The supplied ZIP contains `reports/data_check.json` but no completed training-run evidence establishing a final split fingerprint.
+The training-partition hash was recomputed from the same verified CSV and split configuration recorded with model version `v0001`. The model metadata stores the raw CSV hash; the training-partition hash above records the serialized training rows separately. See [the dataset check](reports/data_check.json), [the final run](reports/final.json) and [the model metadata](registry/v0001/metadata.json).
 
 ## Confidentiality statement
 
