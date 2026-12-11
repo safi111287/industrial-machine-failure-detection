@@ -1,0 +1,42 @@
+{
+  "sha256": "dc6630cd9b1f0f853922fad78a1b6436570d3f1ec863f1dd5c4340ac56bc8a8e",
+  "shape": [
+    10000,
+    14
+  ],
+  "missing": 0,
+  "first_rows": [
+    {
+      "UDI": 1,
+      "Product ID": "M14860",
+      "Type": "M",
+      "Air temperature [K]": 298.1,
+      "Process temperature [K]": 308.6,
+      "Rotational speed [rpm]": 1551,
+      "Torque [Nm]": 42.8,
+      "Tool wear [min]": 0,
+      "Machine failure": 0,
+      "TWF": 0,
+      "HDF": 0,
+      "PWF": 0,
+      "OSF": 0,
+      "RNF": 0
+    },
+    {
+      "UDI": 2,
+      "Product ID": "L47181",
+      "Type": "L",
+      "Air temperature [K]": 298.2,
+      "Process temperature [K]": 308.7,
+      "Rotational speed [rpm]": 1408,
+      "Torque [Nm]": 46.3,
+      "Tool wear [min]": 3,
+      "Machine failure": 0,
+      "TWF": 0,
+      "HDF": 0,
+      "PWF": 0,
+      "OSF": 0,
+      "RNF": 0
+    }
+  ]
+}
