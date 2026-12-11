@@ -35,7 +35,7 @@ def predict(*values):
     except ValueError as exc:
         return f"Invalid input: {exc}"
     cfg = settings()
-    version = os.getenv("MODEL_VERSION", "v0002")
+    version = os.getenv("MODEL_VERSION", "v0001")
     try:
         bundle = load_version(location(cfg, "registry"), version)
         score = float(scores(bundle, frame)[0])
