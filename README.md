@@ -12,6 +12,8 @@ pinned: false
 
 # Industrial Machine Failure Detection
 
+### Live demo: [Try the app on Hugging Face](https://huggingface.co/spaces/SafaaAlhawasli/industrial-machine-failure-detection)
+
 This AIGC 5005 feasibility project uses six measurements from a current operating record to flag possible machine failures for manual inspection. It uses the synthetic [AI4I 2020 dataset](https://doi.org/10.24432/C5HS5C). The prototype does not forecast future failures or make safety decisions.
 
 See [project scope](SCOPE.md), [data card](DATA.md) and [technical report](REPORT.md).
