@@ -1,9 +1,12 @@
 import pytest
+from sklearn.dummy import DummyClassifier
 
 from industrial.config import settings
-from industrial.data import load_data
+from industrial.data import load_data, split
 from industrial.features import EXCLUDED, FEATURES, TARGET
-from industrial.predictor import validate
+from industrial.model import preprocessing
+from industrial.predictor import predict, validate
+from industrial.registry import save_version
 
 
 @pytest.fixture(scope="module")
@@ -54,3 +57,46 @@ def test_validate_returns_dataframe():
 
     assert list(frame.columns) == FEATURES
     assert len(frame) == 1
+
+
+def test_split_is_disjoint_and_covers_the_dataset(data_frame):
+    parts = split(data_frame, settings())
+    identifiers = [set(part["UDI"]) for part in parts]
+
+    assert [len(part) for part in parts] == [6000, 2000, 2000]
+    assert all(set(part[TARGET]) == {0, 1} for part in parts)
+    assert set.union(*identifiers) == set(data_frame["UDI"])
+    assert sum(map(len, identifiers)) == len(data_frame)
+
+
+def test_predict_loads_saved_model_and_returns_score(tmp_path, monkeypatch, data_frame):
+    sample = data_frame.groupby(TARGET).head(1)
+    preprocessor = preprocessing()
+    inputs = preprocessor.fit_transform(sample[FEATURES])
+    model = DummyClassifier(strategy="prior").fit(inputs, sample[TARGET])
+    bundle = {
+        "kind": "dummy",
+        "model": model,
+        "preprocessor": preprocessor,
+        "threshold": 0.5,
+    }
+    version = save_version(
+        tmp_path, bundle, {"data_sha256": "test-fixture", "metrics": {}}
+    )
+    monkeypatch.setenv("REGISTRY", str(tmp_path))
+    monkeypatch.setenv("MODEL_VERSION", version)
+
+    result = predict("M", 298.1, 308.6, 1551, 42.8, 0)
+
+    assert result.startswith(f"{version} | Failure score: ")
+    score = float(result.split("Failure score: ", 1)[1].split(" | ", 1)[0])
+    assert 0 <= score <= 1
+
+
+def test_predict_reports_missing_model(tmp_path, monkeypatch):
+    monkeypatch.setenv("REGISTRY", str(tmp_path))
+    monkeypatch.setenv("MODEL_VERSION", "v9999")
+
+    result = predict("M", 298.1, 308.6, 1551, 42.8, 0)
+
+    assert result.startswith("Model unavailable")
